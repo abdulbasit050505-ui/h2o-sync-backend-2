@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-dark-bg: #030712;
+  --color-glass: rgba(255, 255, 255, 0.03);
+  --color-glass-border: rgba(255, 255, 255, 0.08);
+  --color-accent: #0ea5e9;
+  --color-fresh: #22d3ee;
+}
+
+/* Base style resets */
+html, body {
+  background-color: #030712;
+  color: #f8fafc;
+  min-height: 100vh;
+}
+
+/* Immersive background aura */
+.immersive-atmosphere {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 80% 20%, #0c4a6e 0%, transparent 45%), 
+              radial-gradient(circle at 20% 80%, #1e1b4b 0%, transparent 45%),
+              #030712;
+  z-index: -10;
+  pointer-events: none;
+}
+
+/* Glassmorphism utility cards */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.35);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glass-panel-hover:hover {
+  background: rgba(15, 23, 42, 0.45);
+  border-color: rgba(34, 211, 238, 0.2);
+  box-shadow: 0 0 30px rgba(14, 165, 233, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Hologram neon outlines and shadows */
+.neon-glow-cyan {
+  box-shadow: 0 0 30px rgba(34, 211, 238, 0.15);
+}
+
+.neon-glow-sky {
+  box-shadow: 0 0 30px rgba(14, 165, 233, 0.15);
+}
+
+/* Elegant scrollbar styling for modern dark layout */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.3);
+}

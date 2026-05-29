@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "Group": {
+      "title": "Group",
+      "description": "A collaborative hydration circle",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "inviteCode": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "inviteCode", "createdAt"]
+    },
+    "Member": {
+      "title": "Member",
+      "description": "A participant in a hydration circle",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "dailyTarget": { "type": "number" },
+        "currentIntake": { "type": "number" },
+        "streakDays": { "type": "number" },
+        "lastActive": { "type": "string" }
+      },
+      "required": ["userId", "userName", "dailyTarget", "currentIntake", "streakDays", "lastActive"]
+    },
+    "Intake": {
+      "title": "Intake",
+      "description": "A single logged beverage consumption item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "amount": { "type": "number" },
+        "type": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "userId", "userName", "amount", "type", "timestamp", "notes"]
+    },
+    "Activity": {
+      "title": "Activity",
+      "description": "An action inside the circle (joining, logging, cheering, nudging)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "targetUserId": { "type": "string" },
+        "targetUserName": { "type": "string" },
+        "content": { "type": "string" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["id", "type", "userId", "userName", "content", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/groups/{groupId}": {
+      "schema": "Group",
+      "description": "Active hydration circle metadata documents"
+    },
+    "/groups/{groupId}/members/{userId}": {
+      "schema": "Member",
+      "description": "Members linked inside a hydration circle"
+    },
+    "/groups/{groupId}/intakes/{intakeId}": {
+      "schema": "Intake",
+      "description": "Water and beverage logs indexed under a group"
+    },
+    "/groups/{groupId}/activities/{activityId}": {
+      "schema": "Activity",
+      "description": "Activity stream items for tracking logs, cheers, and comments"
+    }
+  }
+}

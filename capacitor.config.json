@@ -1,0 +1,6 @@
+{
+  "appId": "com.h2osync.hydration",
+  "appName": "H2O SYNC",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}

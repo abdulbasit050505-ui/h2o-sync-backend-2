@@ -1,0 +1,8 @@
+[build]
+  command = "npm install && npx tsc"
+  publish = "dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/server.ts"
+  status = 200

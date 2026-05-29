@@ -1,0 +1,6 @@
+{
+  "name": "Water Tracker Shared Dashboard",
+  "description": "Track your daily water intake and share progress with others via a collaborative real-time dashboard with Gemini AI hydration insights.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

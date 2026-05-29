@@ -1,0 +1,65 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ID Validation Helper
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // 2. Collaborative Circles (Groups)
+    match /groups/{groupId} {
+      allow get: if isValidId(groupId);
+      allow list: if true;
+      allow create, update: if isValidId(groupId)
+        && request.resource.data.id == groupId
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.inviteCode is string
+        && request.resource.data.inviteCode.size() <= 20;
+
+      // 3. Circle Members
+      match /members/{userId} {
+        allow get: if isValidId(groupId) && isValidId(userId);
+        allow list: if isValidId(groupId);
+        allow create, update: if isValidId(groupId) && isValidId(userId)
+          && request.resource.data.userId == userId
+          && request.resource.data.userName is string
+          && request.resource.data.userName.size() <= 100
+          && request.resource.data.dailyTarget is number
+          && request.resource.data.dailyTarget >= 50
+          && request.resource.data.dailyTarget <= 10000;
+        allow delete: if isValidId(groupId) && isValidId(userId);
+      }
+
+      // 4. Circle Intakes
+      match /intakes/{intakeId} {
+        allow get: if isValidId(groupId) && isValidId(intakeId);
+        allow list: if isValidId(groupId);
+        allow create, update: if isValidId(groupId) && isValidId(intakeId)
+          && request.resource.data.id == intakeId
+          && request.resource.data.userId is string
+          && request.resource.data.amount is number
+          && request.resource.data.amount >= 0
+          && request.resource.data.amount <= 5000;
+        allow delete: if isValidId(groupId) && isValidId(intakeId);
+      }
+
+      // 5. Circle Activities
+      match /activities/{activityId} {
+        allow get: if isValidId(groupId) && isValidId(activityId);
+        allow list: if isValidId(groupId);
+        allow create, update: if isValidId(groupId) && isValidId(activityId)
+          && request.resource.data.id == activityId
+          && request.resource.data.type is string
+          && request.resource.data.content is string
+          && request.resource.data.content.size() <= 1000;
+        allow delete: if isValidId(groupId) && isValidId(activityId);
+      }
+    }
+  }
+}
